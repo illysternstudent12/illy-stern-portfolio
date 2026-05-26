@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illy Stern | Basketball Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --orange: #F47C20;
+            --orange-light: #FF9A3C;
+            --dark: #1a1a1a;
+            --navy: #0f1724;
+            --bg: #fafafa;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --border: #e8e8e8;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--orange); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--orange); }
+
+        .lang-switch {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--orange);
+            text-decoration: none;
+            border: 1px solid var(--orange);
+            padding: 0.3rem 0.75rem;
+            border-radius: 100px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .lang-switch:hover { background: var(--orange); color: #fff; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(255,255,255,0.8) 48px, rgba(255,255,255,0.8) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(255,255,255,0.8) 48px, rgba(255,255,255,0.8) 50px);
+        }
+
+        .hero-arc {
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 520px;
+            height: 520px;
+            border: 3px solid var(--orange);
+            border-radius: 50%;
+            opacity: 0.18;
+        }
+
+        .hero-arc-2 {
+            position: absolute;
+            right: -200px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 760px;
+            height: 760px;
+            border: 2px solid var(--orange);
+            border-radius: 50%;
+            opacity: 0.07;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            padding-top: 64px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(244, 124, 32, 0.15);
+            border: 1px solid rgba(244, 124, 32, 0.35);
+            color: var(--orange);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            color: #fff;
+            line-height: 0.95;
+            margin-bottom: 1.25rem;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span { color: var(--orange); }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2.5rem;
+            max-width: 480px;
+            font-weight: 300;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.15s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.25);
+            color: #fff;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, color 0.2s, transform 0.15s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+        .hero-stats {
+            margin-top: 4.5rem;
+            display: flex;
+            gap: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.75rem;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0.3rem;
+        }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--dark);
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--orange);
+            margin-bottom: 3rem;
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        #about { background: #fff; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            line-height: 1.85;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .skill-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+
+        .skill-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+
+        .skill-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+
+        .skill-desc { font-size: 0.78rem; color: var(--text-light); margin-top: 0.3rem; line-height: 1.5; }
+
+        /* PROJECTS */
+        #projects { background: var(--bg); }
+
+        .projects-grid { display: grid; gap: 2rem; }
+
+        .project-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 5px 1fr;
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+
+        .project-accent { background: var(--orange); }
+
+        .project-body { padding: 2.25rem 2.75rem; }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tag {
+            background: rgba(244, 124, 32, 0.1);
+            color: var(--orange);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+
+        .project-date { font-size: 0.8rem; color: var(--text-light); }
+
+        .project-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.9rem;
+            color: var(--dark);
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc { color: var(--text-light); line-height: 1.85; margin-bottom: 1.75rem; font-size: 0.98rem; }
+
+        .project-highlights {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-highlight {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .project-highlight::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--orange);
+            flex-shrink: 0;
+        }
+
+        /* UPLOADED WORKS */
+        .works-section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 3rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .works-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .work-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+
+        .work-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+        .work-card-thumb {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .work-card-pdf {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #fff5ed, #ffe8d0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .work-card-pdf:hover { background: linear-gradient(135deg, #ffe8d0, #ffd4a8); }
+
+        .work-card-pdf-icon { font-size: 2.5rem; }
+
+        .work-card-pdf-label { font-size: 0.75rem; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; }
+
+        .work-card-body { padding: 1.25rem; }
+
+        .work-card-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+
+        .work-card-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); margin-bottom: 0.4rem; }
+
+        .work-card-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .work-view-btn {
+            background: none;
+            border: 1px solid var(--orange);
+            color: var(--orange);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .work-view-btn:hover { background: var(--orange); color: #fff; }
+
+        /* CONTACT */
+        #contact { background: #fff; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info h3 { font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 0.6rem; }
+
+        .contact-info p { color: var(--text-light); font-size: 0.95rem; line-height: 1.75; margin-bottom: 2rem; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .contact-item a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+        .contact-item a:hover { color: var(--orange); }
+
+        .contact-item-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(244, 124, 32, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon svg { width: 18px; height: 18px; fill: var(--orange); }
+
+        form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+        label { font-size: 0.83rem; font-weight: 600; color: var(--text); }
+
+        input, textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.93rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus { border-color: var(--orange); }
+
+        textarea { resize: vertical; min-height: 140px; }
+
+        .form-submit { display: flex; align-items: center; gap: 1rem; }
+
+        button[type="submit"] {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        button[type="submit"]:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+        .form-note { font-size: 0.8rem; color: var(--text-light); }
+
+        .success-msg {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 2.5rem 2rem 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-social {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .footer-social:hover { border-color: var(--orange); color: var(--orange); }
+
+        .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
+
+        footer span { color: var(--orange); }
+
+        .footer-admin { font-size: 0.72rem; color: rgba(255,255,255,0.18); text-decoration: none; margin-top: 0.75rem; display: inline-block; transition: color 0.2s; }
+        .footer-admin:hover { color: rgba(255,255,255,0.4); }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .project-body { padding: 1.5rem 1.75rem; }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">Illy <span>Stern</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="index-he.html" class="lang-switch">עברית</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-arc-2"></div>
+    <div class="hero-content">
+        <div class="hero-badge">Available for hire</div>
+        <h1>Illy<br><span>Stern</span></h1>
+        <p class="hero-tagline">Basketball Data Analyst | Turning Stats into Strategy</p>
+        <div class="hero-ctas">
+            <a href="#projects" class="btn-primary">View My Work</a>
+            <a href="#contact" class="btn-outline">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-number">2+</div>
+                <div class="hero-stat-label">Years Experience</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-number">1</div>
+                <div class="hero-stat-label">League Promotion</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-number">U18</div>
+                <div class="hero-stat-label">Elite Level</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-label">About Me</div>
+                <h2 class="section-title">Data-Driven Decisions on the Court</h2>
+                <div class="section-divider"></div>
+                <p>I'm Illy Stern, a basketball data analyst passionate about using advanced statistics and performance metrics to give teams a competitive edge. I believe every game is a story told through numbers — and I help coaches and organizations read that story clearly.</p>
+                <p>Over the past two years, I've worked hands-on with a youth elite program in Israel, building analytical systems from the ground up and translating data insights into actionable game plans that produce real results on the court.</p>
+                <p>Whether it's shot quality analysis, opponent scouting, player development tracking, or lineup optimization — I bring both the technical rigor and the basketball IQ to make the numbers meaningful.</p>
+            </div>
+            <div>
+                <div class="section-label">Skills &amp; Tools</div>
+                <h2 class="section-title">What I Bring</h2>
+                <div class="section-divider"></div>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <div class="skill-name">Statistical Analysis</div>
+                        <div class="skill-desc">Advanced metrics, efficiency ratings, and trend analysis</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🎥</div>
+                        <div class="skill-name">Video Scouting</div>
+                        <div class="skill-desc">Opponent tendencies and play pattern recognition</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📈</div>
+                        <div class="skill-name">Player Development</div>
+                        <div class="skill-desc">Individual tracking metrics and progress reporting</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🗺️</div>
+                        <div class="skill-name">Shot Charting</div>
+                        <div class="skill-desc">Zone efficiency and shot selection optimization</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🏀</div>
+                        <div class="skill-name">Lineup Analysis</div>
+                        <div class="skill-desc">Net rating, lineup combinations, rotation strategy</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📋</div>
+                        <div class="skill-name">Game Reports</div>
+                        <div class="skill-desc">Pre/post-game breakdowns for coaching staff</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="container">
+        <div class="section-label">Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="section-divider"></div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-accent"></div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag">Youth Elite</span>
+                        <span class="project-tag">Israel</span>
+                        <span class="project-date">2023 — 2025</span>
+                    </div>
+                    <div class="project-title">Maccabim Reut U18 — League Promotion Campaign</div>
+                    <p class="project-desc">Joined Maccabim Reut's U18 program as their data analyst with a clear mission: build a data-driven culture to help the team compete at a higher level. Over two seasons, I developed and implemented a full analytical framework — from game-by-game statistical breakdowns to opponent scouting reports and individual player development tracking.</p>
+                    <p class="project-desc">Working closely with the coaching staff, I translated raw data into clear, actionable insights that shaped practice priorities, game plans, and in-game adjustments. The result: promotion from Israel's 2nd league to the <strong>Premier U18 League</strong>, the highest level of youth basketball in the country.</p>
+                    <div class="project-highlights">
+                        <div class="project-highlight">Opponent scouting reports</div>
+                        <div class="project-highlight">Player development tracking</div>
+                        <div class="project-highlight">Shot quality &amp; zone analysis</div>
+                        <div class="project-highlight">In-game stat breakdowns</div>
+                        <div class="project-highlight">Promoted to Premier U18 League</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uploaded work samples (populated by JS from IndexedDB) -->
+        <div id="dynamic-works"></div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="section-divider"></div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Open to opportunities</h3>
+                <p>Whether you're a club, coaching staff, or front office looking to add a data analyst — I'd love to hear about your program and explore how analytics can give your team an edge.</p>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <a href="mailto:illystern.student@gmail.com">illystern.student@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </div>
+                    <a href="https://linkedin.com/in/illystern" target="_blank" rel="noopener">linkedin.com/in/illystern</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <a href="https://x.com/illy_stern" target="_blank" rel="noopener">@illy_stern</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    Israel — open to relocation
+                </div>
+            </div>
+
+            <div>
+                <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="org">Organization / Club</label>
+                            <input type="text" id="org" name="organization" placeholder="Team or Club Name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your program and what you're looking for..." required></textarea>
+                    </div>
+                    <div class="form-submit">
+                        <button type="submit">Send Message</button>
+                        <span class="form-note">I typically respond within 24 hours.</span>
+                    </div>
+                    <div class="success-msg" id="success-msg">Thanks for reaching out! I'll get back to you within 24 hours.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-socials">
+        <a href="https://linkedin.com/in/illystern" target="_blank" rel="noopener" class="footer-social" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://x.com/illy_stern" target="_blank" rel="noopener" class="footer-social" title="X / Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="mailto:illystern.student@gmail.com" class="footer-social" title="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+    </div>
+    <p>© 2025 <span>Illy Stern</span> · Basketball Data Analyst · Built with passion for the game</p>
+    <a href="admin.html" class="footer-admin">admin</a>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+    });
+
+    const form = document.getElementById('contact-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+            if (res.ok) { form.reset(); successMsg.style.display = 'block'; btn.style.display = 'none'; }
+            else { btn.textContent = 'Send Message'; btn.disabled = false; alert('Something went wrong. Please email me directly.'); }
+        } catch { btn.textContent = 'Send Message'; btn.disabled = false; alert('Something went wrong. Please email me directly.'); }
+    });
+
+    // IndexedDB works loader
+    const DB = {
+        _db: null,
+        async open() {
+            if (this._db) return;
+            await new Promise((resolve, reject) => {
+                const req = indexedDB.open('illy_portfolio_v1', 1);
+                req.onupgradeneeded = e => e.target.result.createObjectStore('works', { keyPath: 'id', autoIncrement: true });
+                req.onsuccess = e => { this._db = e.target.result; resolve(); };
+                req.onerror = reject;
+            });
+        },
+        async getAll() {
+            await this.open();
+            return new Promise((resolve, reject) => {
+                const req = this._db.transaction('works', 'readonly').objectStore('works').getAll();
+                req.onsuccess = e => resolve(e.target.result.reverse());
+                req.onerror = reject;
+            });
+        }
+    };
+
+    function blobUrl(work) {
+        const blob = new Blob([work.fileData], { type: work.fileType });
+        return URL.createObjectURL(blob);
+    }
+
+    async function renderWorks() {
+        const container = document.getElementById('dynamic-works');
+        const works = await DB.getAll();
+        if (!works.length) return;
+
+        const cards = works.map(w => {
+            const isImage = w.fileType.startsWith('image/');
+            const date = new Date(w.addedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+            const tags = (w.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('');
+            const preview = isImage
+                ? `<img src="${blobUrl(w)}" class="work-card-thumb" alt="${w.title}" onclick="openWork(${w.id})">`
+                : `<div class="work-card-pdf" onclick="openWork(${w.id})"><div class="work-card-pdf-icon">📄</div><div class="work-card-pdf-label">PDF Document</div></div>`;
+
+            return `<div class="work-card">
+                ${preview}
+                <div class="work-card-body">
+                    <div class="work-card-meta">${tags}<span class="project-date">${date}</span></div>
+                    <div class="work-card-title">${w.title}</div>
+                    ${w.desc ? `<div class="work-card-desc">${w.desc}</div>` : ''}
+                    <button class="work-view-btn" onclick="openWork(${w.id})">View ${isImage ? 'Image' : 'PDF'} →</button>
+                </div>
+            </div>`;
+        }).join('');
+
+        container.innerHTML = `
+            <div class="works-section-label">Work Samples</div>
+            <div class="works-grid">${cards}</div>`;
+    }
+
+    const workBlobCache = {};
+    async function openWork(id) {
+        if (!workBlobCache[id]) {
+            const works = await DB.getAll();
+            const w = works.find(x => x.id === id);
+            if (!w) return;
+            workBlobCache[id] = blobUrl(w);
+        }
+        window.open(workBlobCache[id], '_blank');
+    }
+
+    renderWorks();
+</script>
+
+</body>
+</html>
